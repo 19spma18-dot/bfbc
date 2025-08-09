@@ -55,6 +55,8 @@ export default {
         'bakery-cream': "var(--bakery-cream)",
         'dark-surface': "var(--dark-surface)",
         'dark-elevated': "var(--dark-elevated)",
+        'brand-navy': "var(--brand-navy)",
+        'brand-gold': "var(--brand-gold)",
       },
       fontFamily: {
         inter: ["var(--font-inter)", "sans-serif"],

@@ -5,6 +5,7 @@ import ProductsSection from "@/components/products-section";
 import ShowcaseSection from "@/components/showcase-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
+import WhatsAppCTA from "@/components/whatsapp-cta";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <ContactSection />
       </main>
       <Footer />
+      <WhatsAppCTA />
     </div>
   );
 }

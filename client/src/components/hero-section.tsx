@@ -1,12 +1,32 @@
 import { Button } from "@/components/ui/button";
-import { ShoppingBag, Play, ChevronDown } from "lucide-react";
+import { ShoppingBag, Play, ChevronDown, MessageCircle } from "lucide-react";
 import CountdownTimer from "./countdown-timer";
+import WhatsAppBanner from "./whatsapp-banner";
 
 export default function HeroSection() {
   const scrollToNext = () => {
     const element = document.getElementById("values");
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleWhatsAppClick = () => {
+    const whatsappNumber = "+15551234567"; 
+    const catalogMessage = "Hello! I'd like to see your menu and place an order.";
+    const encodedMessage = encodeURIComponent(catalogMessage);
+    const isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(navigator.userAgent.toLowerCase());
+    
+    if (isMobile) {
+      const whatsappUrl = `whatsapp://send?phone=${whatsappNumber}&text=${encodedMessage}`;
+      window.location.href = whatsappUrl;
+      setTimeout(() => {
+        const webUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        window.open(webUrl, '_blank');
+      }, 1500);
+    } else {
+      const webUrl = `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
+      window.open(webUrl, '_blank');
     }
   };
 
@@ -41,6 +61,8 @@ export default function HeroSection() {
           </p>
 
           <CountdownTimer />
+
+          <WhatsAppBanner onWhatsAppClick={handleWhatsAppClick} />
 
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
             <Button className="bg-gradient-to-r from-bakery-gold to-yellow-600 text-gray-900 px-8 py-4 text-lg font-semibold hover:shadow-lg hover:shadow-bakery-gold/25 transform hover:scale-105 transition-all duration-300 animate-glow">

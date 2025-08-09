@@ -27,6 +27,8 @@
   --bakery-cream: hsl(60, 56%, 91%);
   --dark-surface: hsl(220, 13%, 18%);
   --dark-elevated: hsl(220, 13%, 21%);
+  --brand-navy: hsl(210, 43%, 24%);
+  --brand-gold: hsl(44, 55%, 59%);
   --font-inter: 'Inter', sans-serif;
   --radius: 1.5rem;
 }

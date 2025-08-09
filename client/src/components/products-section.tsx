@@ -61,10 +61,39 @@ export default function ProductsSection() {
           ))}
         </div>
 
-        <div className="text-center">
+        <div className="text-center space-y-6">
+          <div className="max-w-md mx-auto glassmorphism rounded-2xl p-6 border border-[#C1A06E]/30 bg-gradient-to-r from-[#254569]/80 to-[#1a3147]/80">
+            <p className="text-[#C1A06E] text-sm mb-4">💬 Quick Order</p>
+            <h3 className="text-white text-lg font-semibold mb-2">Order directly via WhatsApp</h3>
+            <p className="text-gray-300 text-sm mb-4">Chat with us to place your order instantly</p>
+            <Button 
+              onClick={() => {
+                const whatsappNumber = "+15551234567"; 
+                const catalogMessage = "Hi! I'd like to order some fresh baked goods. Can you show me today's menu?";
+                const encodedMessage = encodeURIComponent(catalogMessage);
+                const isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(navigator.userAgent.toLowerCase());
+                
+                if (isMobile) {
+                  const whatsappUrl = `whatsapp://send?phone=${whatsappNumber}&text=${encodedMessage}`;
+                  window.location.href = whatsappUrl;
+                  setTimeout(() => {
+                    const webUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                    window.open(webUrl, '_blank');
+                  }, 1500);
+                } else {
+                  const webUrl = `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
+                  window.open(webUrl, '_blank');
+                }
+              }}
+              className="w-full bg-gradient-to-r from-[#C1A06E] to-[#d4b378] hover:from-[#d4b378] hover:to-[#C1A06E] text-[#254569] font-semibold py-3 rounded-full transition-all duration-300"
+            >
+              Chat & Order Now
+            </Button>
+          </div>
+          
           <Button className="bg-gradient-to-r from-bakery-gold to-yellow-600 text-gray-900 px-8 py-4 text-lg font-semibold hover:shadow-lg hover:shadow-bakery-gold/25 transform hover:scale-105 transition-all duration-300">
             <ShoppingCart className="mr-2 w-5 h-5" />
-            Place Your Order Now
+            Browse Full Menu
           </Button>
         </div>
       </div>
